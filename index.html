@@ -51,6 +51,7 @@
       display: inline-block;
       width: min(100%, 430px);
       padding: 17px 22px;
+      border: 0;
       border-radius: 10px;
       background: #7c2f8e;
       color: #fff;
@@ -59,9 +60,9 @@
       font-size: 17px;
       font-weight: 700;
       letter-spacing: .4px;
+      cursor: pointer;
       box-shadow: 0 8px 20px rgba(80, 40, 90, .25);
     }
-    .viber-button:active { transform: translateY(1px); }
     .note {
       margin-top: 13px;
       color: #806b50;
@@ -80,12 +81,34 @@
 
     <a
       class="viber-button"
-      href="viber://chat?number=359888840026&amp;text=MASTER%20CLASS"
+      href="viber://chat/?number=%2B359888840026&draft=MASTER%20CLASS"
+      onclick="copyMasterClass()"
     >
       💬 ПОЛУЧИ ИНФОРМАЦИЯ ВЪВ VIBER
     </a>
 
-    <div class="note">При натискане ще се отвори Viber с подготвена ключова дума „MASTER CLASS“.</div>
+    <div class="note">
+      При натискане ще се отвори Viber към твоя чат. „MASTER CLASS“ ще бъде подготвено за изпращане.
+    </div>
   </main>
+
+  <script>
+    function copyMasterClass() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText("MASTER CLASS");
+        } else {
+          const t = document.createElement("textarea");
+          t.value = "MASTER CLASS";
+          t.style.position = "fixed";
+          t.style.opacity = "0";
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          document.body.removeChild(t);
+        }
+      } catch (e) {}
+    }
+  </script>
 </body>
 </html>
